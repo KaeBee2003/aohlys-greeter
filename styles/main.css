@@ -1,0 +1,353 @@
+
+/* ========================================
+   FONTS
+======================================== */
+
+@font-face {
+    font-family: "Silkscreen";
+    src: url("../assets/fonts/Silkscreen-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "PixelOperator";
+    src: url("../assets/fonts/PixelOperator.ttf") format("truetype");
+    font-weight: 400;
+}
+
+
+/* ========================================
+   GLOBAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #101820;
+    color: white;
+    font-family: "PixelOperator", monospace;
+}
+
+
+/* ========================================
+   BACKGROUND VIDEO
+======================================== */
+
+#background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.48),
+        transparent 45%,
+        rgba(0, 0, 0, 0.12)
+    );
+    z-index: -1;
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.navigation {
+    position: absolute;
+    top: 35px;
+    right: 55px;
+    display: flex;
+    gap: 32px;
+    z-index: 10;
+}
+
+.navigation button {
+    font-family: "Silkscreen", monospace;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+
+    transition: opacity 0.2s ease;
+}
+
+.navigation button:hover {
+    opacity: 0.65;
+}
+
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+main {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    padding: 45px 55px;
+}
+
+
+/* ========================================
+   CLOCK AND DATE
+======================================== */
+
+.clock {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#date {
+    font-family: "Silkscreen", monospace;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#time {
+    font-family: "Silkscreen", monospace;
+    font-size: clamp(76px, 9vw, 120px);
+    font-weight: 400;
+    letter-spacing: -3px;
+    line-height: 1.2;
+}
+
+
+/* ========================================
+   LOGIN PANEL
+======================================== */
+
+.login {
+    width: 280px;
+    text-align: right;
+}
+
+.username {
+    font-family: "PixelOperator", monospace;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+
+/* ========================================
+   PASSWORD INPUT
+======================================== */
+
+#login-form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.password-display {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 12px 4px;
+}
+
+#login-form input {
+    flex: 1;
+    min-width: 0;
+
+    font-family: "PixelOperator", monospace;
+    font-size: 19px;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: transparent;
+    caret-color: transparent;
+    -webkit-text-security: none;
+}
+
+#login-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.password-square {
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
+
+    background: white;
+    image-rendering: pixelated;
+}
+
+
+/* ========================================
+   LOGIN BUTTON
+======================================== */
+
+#login-form button {
+    background: transparent;
+    border: none;
+    color: white;
+
+    font-family: "Silkscreen", monospace;
+    font-size: 25px;
+
+    cursor: pointer;
+    padding: 5px;
+
+    transition: opacity 0.2s ease;
+}
+
+#login-form button:hover {
+    opacity: 0.65;
+}
+
+
+
+/* ========================================
+   NAVIGATION DROPDOWNS
+======================================== */
+
+.nav-item {
+    position: relative;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+
+    min-width: 180px;
+    padding: 12px 0;
+
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+
+    background: rgba(12, 19, 25, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    text-align: left;
+    z-index: 10;
+}
+
+.dropdown.visible {
+    display: flex;
+}
+
+.dropdown button,
+.dropdown span {
+    padding: 10px 16px;
+
+    color: white;
+    font-family: "PixelOperator", monospace;
+    font-size: 15px;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dropdown button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown button:hover,
+.dropdown button.selected {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.dropdown .menu-muted {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+    white-space: normal;
+}
+
+
+/* ========================================
+   AUTHENTICATION FEEDBACK
+======================================== */
+
+#auth-message {
+    min-height: 22px;
+    margin-bottom: 8px;
+
+    font-family: "PixelOperator", monospace;
+    font-size: 14px;
+    text-align: right;
+}
+
+.auth-error {
+    color: #ff8585;
+}
+
+.auth-info {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+/* ========================================
+   DISABLED INPUTS
+======================================== */
+
+#login-form input:disabled,
+#login-form button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVE SAFEGUARDS
+======================================== */
+
+@media (max-width: 700px) {
+    main {
+        padding: 28px;
+    }
+
+    .navigation {
+        top: 24px;
+        right: 28px;
+        gap: 18px;
+    }
+
+    #date {
+        font-size: 12px;
+    }
+
+    #time {
+        font-size: 64px;
+    }
+
+    .login {
+        width: 230px;
+    }
+}

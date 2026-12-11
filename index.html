@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
+    <title>Aohlys Greeter</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <video id="background" autoplay muted loop playsinline preload="auto">
+        <source src="assets/backgrounds/background-vp9.webm" type="video/mp4">
+    </video>
+
+    <div class="overlay"></div>
+
+    <nav class="navigation">
+        <div class="nav-item">
+            <button type="button" id="session-button">SESSION</button>
+            <div class="dropdown" id="session-menu"></div>
+        </div>
+
+        <div class="nav-item">
+            <button type="button" id="power-button">POWER</button>
+            <div class="dropdown" id="power-menu">
+                <button type="button" id="restart-button">RESTART</button>
+                <button type="button" id="shutdown-button">SHUT DOWN</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="clock">
+            <div id="date">MONDAY, 16 NOVEMBER</div>
+            <div id="time">00:00</div>
+        </section>
+
+        <section class="login">
+            <div class="username">KB</div>
+
+            <div id="auth-message" role="status" aria-live="polite"></div>
+
+            <form id="login-form" autocomplete="off">
+                <div class="password-display" id="password-display">
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Enter password"
+                        autocomplete="off"
+                        spellcheck="false"
+                        autofocus
+                    >
+                </div>
+
+                <button type="submit" id="login-button" aria-label="Login">
+                    →
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Power action confirmation -->
+    <div
+        class="power-confirmation"
+        id="power-confirmation"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="power-confirmation-title"
+        aria-describedby="power-confirmation-message"
+        aria-hidden="true"
+        hidden
+    >
+        <div class="power-confirmation__panel">
+            <h2 id="power-confirmation-title">CONFIRM POWER ACTION</h2>
+            <p id="power-confirmation-message">Are you sure?</p>
+            <div class="power-confirmation__actions">
+                <button type="button" id="power-cancel-button">CANCEL</button>
+                <button type="button" id="power-confirm-button">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .power-confirmation[hidden] {
+            display: none !important;
+        }
+
+        .power-confirmation {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(4, 8, 13, 0.72);
+            font-family: inherit;
+        }
+
+        .power-confirmation__panel {
+            width: min(440px, 100%);
+            padding: 30px 28px 24px;
+            color: #eee8d8;
+            text-align: center;
+            background: rgba(15, 22, 30, 0.97);
+            border: 2px solid rgba(211, 194, 151, 0.85);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+        }
+
+        .power-confirmation__panel h2 {
+            margin: 0 0 16px;
+            color: #e7d8ad;
+            font: inherit;
+            font-size: 1.15rem;
+            letter-spacing: 0.12em;
+        }
+
+        .power-confirmation__panel p {
+            margin: 0 0 26px;
+            color: rgba(238, 232, 216, 0.82);
+            font: inherit;
+            line-height: 1.6;
+        }
+
+        .power-confirmation__actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .power-confirmation__actions button {
+            min-width: 112px;
+            padding: 11px 16px;
+            color: #eee8d8;
+            font: inherit;
+            letter-spacing: 0.08em;
+            background: #29333d;
+            border: 1px solid rgba(211, 194, 151, 0.65);
+            cursor: pointer;
+        }
+
+        .power-confirmation__actions button:hover,
+        .power-confirmation__actions button:focus-visible {
+            color: #101820;
+            background: #d3c297;
+            outline: none;
+        }
+
+        #power-confirm-button {
+            background: #59413d;
+            border-color: rgba(214, 151, 130, 0.8);
+        }
+
+        #power-confirm-button:hover,
+        #power-confirm-button:focus-visible {
+            color: #fff;
+            background: #87534a;
+        }
+
+        @media (max-width: 480px) {
+            .power-confirmation__panel {
+                padding: 24px 18px 20px;
+            }
+
+            .power-confirmation__actions {
+                gap: 8px;
+            }
+        }
+    </style>
+
+    <script src="src/app.js"></script>
+</body>
+</html>
